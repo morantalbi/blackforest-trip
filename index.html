@@ -175,6 +175,23 @@
     background:linear-gradient(transparent, rgba(8,14,10,.88));
   }
   .video-frame{width:100%; aspect-ratio:16/9; border:0; border-radius:12px; margin-top:10px; display:block; background:#000}
+  .bp-list{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:12px 0 2px}
+  .bp-empty{grid-column:1/-1; color:var(--muted); font-size:13.5px; border:1px dashed var(--line); border-radius:12px; padding:14px; text-align:center}
+  .bp-item{position:relative; border:1px solid var(--line); border-radius:12px; overflow:hidden; cursor:pointer; background:var(--chip)}
+  .bp-item img{width:100%; height:130px; object-fit:cover; display:block}
+  .bp-pdf{display:grid; place-items:center; height:130px; padding:8px; text-align:center; font-size:12px; font-weight:700; color:var(--pine-ink); text-decoration:none; word-break:break-all}
+  .bp-del{
+    position:absolute; top:6px; left:6px; width:26px; height:26px; border:none; border-radius:8px;
+    background:rgba(20,28,24,.72); color:#fff; font-size:13px; cursor:pointer; line-height:1;
+  }
+  .bp-addbtn{cursor:pointer}
+  .bp-viewer{position:fixed; inset:0; z-index:70; background:#fff; display:flex; align-items:center; justify-content:center; padding:18px}
+  .bp-viewer[hidden]{display:none}
+  .bp-viewer img{max-width:100%; max-height:88vh; object-fit:contain}
+  .bp-close{
+    position:absolute; top:calc(env(safe-area-inset-top) + 12px); left:14px; border:none; border-radius:999px;
+    background:#1F2B24; color:#fff; padding:9px 16px; font-family:inherit; font-size:14px; font-weight:700; cursor:pointer;
+  }
   .tips{margin-top:12px; border-top:1px dashed var(--line); padding-top:10px}
   .tips .t-label{font-size:12px; font-weight:750; letter-spacing:.07em; color:var(--amber); margin-bottom:6px}
   .tip{display:flex; gap:9px; align-items:flex-start; padding:5px 0; font-size:14px}
@@ -270,6 +287,11 @@
     <span>ניווט ב־Google Maps</span>
   </a>
   <button class="cancel" id="sheet-cancel">ביטול</button>
+</div>
+
+<div class="bp-viewer" id="bp-viewer" hidden>
+  <img id="bp-viewer-img" alt="כרטיס עלייה למטוס">
+  <button class="bp-close" id="bp-viewer-close">סגירה ✕</button>
 </div>
 
 <script>
@@ -557,6 +579,14 @@ const DAYS = [
         <div class="tip"><span class="who">דניאל 👶</span><div>טיסת צהריים — מתוזמנת בול לשנ״צ. בקבוק/הנקה בהמראה עוזר לאוזניים.</div></div>
         <div class="tip"><span class="who">בן 🧒</span><div>בטרמינל בציריך יש אזור משחקים ליד השערים — לחפש את ה-Family Zone.</div></div>
       </div>
+    </div>
+    <div class="card">
+      <span class="slot">כרטיסי עלייה 🎫</span>
+      <h3>הכרטיסים שלכם</h3>
+      <div class="where">נשמרים על המכשיר הזה בלבד — לא עולים לאתר הציבורי</div>
+      <p>אחרי הצ׳ק-אין (נפתח 23 שעות לפני הטיסה) צלמו מסך של כל כרטיס עלייה והוסיפו כאן. בשדה — הקשה על כרטיס פותחת אותו במסך מלא, מוכן לסריקה. כל טלפון שומר את הכרטיסים שלו, אז כדאי שכל הורה יוסיף אצלו.</p>
+      <div class="bp-list" id="bp-list"></div>
+      <label class="navbtn bp-addbtn">＋ הוספת כרטיסי עלייה<input type="file" id="bp-input" accept="image/*,application/pdf" multiple hidden></label>
     </div>
     <div class="note"><b>ניהול ההזמנה 🔒</b> — קוד ההזמנה נמצא במייל האישור מ-SWISS (לא פרסמנו אותו כאן — העמוד ציבורי). לשינויים וצ׳ק-אין: אתר/אפליקציית SWISS ← Manage Booking, עם קוד ההזמנה + שם משפחה. צ׳ק-אין אונליין נפתח 23 שעות לפני הטיסה.
       <div class="links"><a class="lnk" href="https://www.swiss.com/" target="_blank" rel="noopener">${icLink} אתר SWISS</a></div>
@@ -945,6 +975,92 @@ function closeSheet(){
 scrim.addEventListener("click", closeSheet);
 document.getElementById("sheet-cancel").addEventListener("click", closeSheet);
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeSheet(); });
+
+/* ---------- boarding passes: stored locally in IndexedDB, never uploaded ---------- */
+function bpDb(){
+  return new Promise((res, rej)=>{
+    const r = indexedDB.open("tripapp-passes", 1);
+    r.onupgradeneeded = ()=>r.result.createObjectStore("passes", {keyPath:"id", autoIncrement:true});
+    r.onsuccess = ()=>res(r.result);
+    r.onerror = ()=>rej(r.error);
+  });
+}
+async function bpAll(){
+  const db = await bpDb();
+  return new Promise((res, rej)=>{
+    const rq = db.transaction("passes").objectStore("passes").getAll();
+    rq.onsuccess = ()=>res(rq.result); rq.onerror = ()=>rej(rq.error);
+  });
+}
+async function bpAdd(file){
+  const db = await bpDb();
+  return new Promise((res, rej)=>{
+    const tx = db.transaction("passes", "readwrite");
+    tx.objectStore("passes").add({name:file.name, type:file.type, blob:file, added:Date.now()});
+    tx.oncomplete = res; tx.onerror = ()=>rej(tx.error);
+  });
+}
+async function bpDel(id){
+  const db = await bpDb();
+  return new Promise((res, rej)=>{
+    const tx = db.transaction("passes", "readwrite");
+    tx.objectStore("passes").delete(id);
+    tx.oncomplete = res; tx.onerror = ()=>rej(tx.error);
+  });
+}
+const bpViewer = document.getElementById("bp-viewer");
+const bpViewerImg = document.getElementById("bp-viewer-img");
+function bpView(url){ bpViewerImg.src = url; bpViewer.hidden = false; }
+function bpCloseViewer(){ bpViewer.hidden = true; bpViewerImg.src = ""; }
+bpViewer.addEventListener("click", bpCloseViewer);
+document.getElementById("bp-viewer-close").addEventListener("click", bpCloseViewer);
+
+async function bpRender(){
+  const list = document.getElementById("bp-list");
+  if(!list) return;
+  let items = [];
+  try{ items = await bpAll(); }catch(e){ list.innerHTML = `<div class="bp-empty">שמירת כרטיסים לא זמינה בדפדפן הזה.</div>`; return; }
+  list.innerHTML = items.length ? "" :
+    `<div class="bp-empty">אין עדיין כרטיסים — אחרי הצ׳ק-אין מוסיפים אותם כאן והם זמינים גם בלי אינטרנט.</div>`;
+  items.forEach(p=>{
+    const url = URL.createObjectURL(p.blob);
+    const div = document.createElement("div");
+    div.className = "bp-item";
+    if(p.type === "application/pdf"){
+      const a = document.createElement("a");
+      a.className = "bp-pdf"; a.href = url; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = "PDF · " + p.name;
+      div.appendChild(a);
+    } else {
+      const img = document.createElement("img");
+      img.src = url; img.alt = p.name; img.title = p.name;
+      div.appendChild(img);
+      div.addEventListener("click", ()=>bpView(url));
+    }
+    const del = document.createElement("button");
+    del.className = "bp-del"; del.textContent = "✕"; del.setAttribute("aria-label", "מחיקת כרטיס");
+    del.addEventListener("click", async e=>{
+      e.stopPropagation();
+      if(confirm("למחוק את הכרטיס הזה מהמכשיר?")){ await bpDel(p.id); bpRender(); }
+    });
+    div.appendChild(del);
+    list.appendChild(div);
+  });
+}
+const bpInput = document.getElementById("bp-input");
+if(bpInput){
+  bpInput.addEventListener("change", async e=>{
+    for(const f of e.target.files){ await bpAdd(f); }
+    e.target.value = "";
+    bpRender();
+  });
+}
+bpRender();
+
+/* offline: cache the app shell so passes are reachable with no signal */
+if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){
+  navigator.serviceWorker.register("./sw.js").catch(()=>{});
+}
 
 show(location.hash.slice(1) || "home", false);
 })();
