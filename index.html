@@ -122,6 +122,18 @@
   :root[data-theme="light"] .navbtn{color:#fff}
   .navbtn:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
   .navbtn svg{flex:0 0 auto}
+  a.navbtn{text-decoration:none}
+
+  .flrow{display:flex; align-items:center; gap:12px; margin:26px 0 6px}
+  .flpt{text-align:center}
+  .flpt b{display:block; font-size:22px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.01em}
+  .flpt span{color:var(--muted); font-size:12px; white-space:nowrap}
+  .flline{flex:1; position:relative; height:2px;
+    background:repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 12px)}
+  .flline span{
+    position:absolute; left:50%; top:-21px; transform:translateX(-50%);
+    font-size:11.5px; color:var(--muted); white-space:nowrap; background:var(--card); padding:0 6px;
+  }
 
   .links{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
   .lnk{
@@ -346,6 +358,22 @@ function scene(kind){
       <circle cx="352" cy="66" r="13" fill="#E7A44C"/>
       <path d="M290 100 q-30 12 -34 40 q22 4 40 -14" fill="#5E9E60"/>
     </svg>`,
+    flight: `<svg viewBox="0 0 640 240" role="img" aria-label="איור מטוס מעל האלפים" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="g8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFD7EA"/><stop offset="1" stop-color="#93B7D3"/></linearGradient></defs>
+      <rect width="640" height="240" fill="url(#g8)"/>
+      <circle cx="80" cy="55" r="22" fill="#F3D588" opacity=".95"/>
+      <ellipse cx="480" cy="60" rx="62" ry="17" fill="#EAF2F5" opacity=".9"/>
+      <ellipse cx="180" cy="105" rx="46" ry="13" fill="#EAF2F5" opacity=".75"/>
+      <rect x="240" y="108" width="150" height="19" rx="10" fill="#F5F8F6"/>
+      <polygon points="372,110 394,88 394,118" fill="#2F6047"/>
+      <polygon points="296,118 252,150 332,122" fill="#DCE6E0"/>
+      <polygon points="306,112 332,94 340,110" fill="#DCE6E0"/>
+      <circle cx="266" cy="117" r="3" fill="#7FB6CD"/><circle cx="282" cy="117" r="3" fill="#7FB6CD"/><circle cx="298" cy="117" r="3" fill="#7FB6CD"/><circle cx="314" cy="117" r="3" fill="#7FB6CD"/>
+      <polygon points="0,240 110,180 220,240" fill="#5E8F70"/>
+      <polygon points="180,240 300,165 420,240" fill="#4E7F6A"/>
+      <polygon points="288,190 300,165 315,190" fill="#EAF2EC"/>
+      <polygon points="400,240 510,175 640,240" fill="#5E8F70"/>
+    </svg>`,
     home: `<svg viewBox="0 0 640 240" role="img" aria-label="איור מלון ביער" xmlns="http://www.w3.org/2000/svg">
       <defs><linearGradient id="g7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE0D0"/><stop offset="1" stop-color="#93B79B"/></linearGradient></defs>
       <rect width="640" height="240" fill="url(#g7)"/>
@@ -455,15 +483,69 @@ const DAYS = [
     </div>
     <div class="day-head"><div class="eyebrow">השבוע במבט אחד</div><h2>תוכנית הימים</h2></div>
     <div class="weekgrid">
+      <button class="wk" data-goto="flights"><span class="n">✈️</span><span class="w"><b>הטיסות · SWISS</b><span>הגעה שבת 22.8 · חזרה שישי 28.8</span></span></button>
       ${[["1","מפלי טודנאו","טיול מפלים קליל ומוצל"],["2","שטיינווסן פארק","מתקנים, חיות ורכבת הרים"],["3","שביל היער הקסום","תחנות משחק מעץ בברנאו"],["4","אגם טיטיזי","שיט, גלידה וגן שעשועים"],["5","רכבל פלדברג","תצפית פסגה + הינטרצרטן"],["☔","גיבוי לגשם","פארק המים Badeparadies"]]
         .map((d,i)=>`<button class="wk" data-goto="${i<5?"day-"+(i+1):"rain"}"><span class="n">${d[0]}</span><span class="w"><b>${d[1]}</b><span>${d[2]}</span></span></button>`).join("")}
+    </div>`;}
+ },
+ {
+  id:"flights", tab:"✈️ טיסות", scene:"flight",
+  render(){ return `
+    ${scene("flight")}
+    <div class="day-head"><div class="eyebrow">SWISS · טיסות ישירות</div><h2>הטיסות שלנו</h2></div>
+    <div class="card">
+      <span class="slot">הלוך · שבת, 22 באוגוסט 2026</span>
+      <h3>תל אביב ← ציריך · LX253</h3>
+      <div class="where">SWISS International Air Lines · Economy Basic Plus · מאושרת ✓</div>
+      <div class="flrow">
+        <div class="flpt"><b>17:20</b><span>TLV · טרמינל 3</span></div>
+        <div class="flline"><span>4:20 שע׳ · ישירה</span></div>
+        <div class="flpt"><b>20:40</b><span>ZRH · ציריך</span></div>
+      </div>
+      <a class="navbtn" href="https://www.flightradar24.com/data/flights/lx253" target="_blank" rel="noopener">${icNav} מעקב חי · עיכובים ושינויים</a>
+      <div class="links">
+        <a class="lnk" href="https://www.google.com/search?q=LX253+flight+status" target="_blank" rel="noopener">${icLink} סטטוס LX253 בגוגל</a>
+        <a class="lnk" href="https://www.swiss.com/gb/en/prepare/flight-status" target="_blank" rel="noopener">${icLink} סטטוס באתר SWISS</a>
+      </div>
+      <div class="tips">
+        <div class="t-label">טיפים לטיסה הלוך</div>
+        <div class="tip general"><span class="who">כולם</span><div>להגיע לנתב״ג עד <b>14:15</b> (3 שעות לפני). שבת אחה״צ — הכבישים פנויים אבל הטרמינל עמוס.</div></div>
+        <div class="tip"><span class="who">דניאל 👶</span><div>העגלה נוסעת איתכם עד השרוול (gate check) — לבקש תג בצ׳ק-אין.</div></div>
+        <div class="tip"><span class="who">בן 🧒</span><div>תיק פעילות לטיסה: צביעה, מדבקות, אוזניות. 4+ שעות זה מרתון.</div></div>
+        <div class="tip general"><span class="who">הורים</span><div>נוחתים 20:40 — עד המלון עוד ~שעתיים נסיעה. סנדוויצ׳ים לילדים לדרך, וצ׳ק-אין לילי במלון.</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="slot">חזור · שישי, 28 באוגוסט 2026</span>
+      <h3>ציריך ← תל אביב · LX252</h3>
+      <div class="where">SWISS International Air Lines · Economy Basic Plus · מאושרת ✓</div>
+      <div class="flrow">
+        <div class="flpt"><b>11:35</b><span>ZRH · צ׳ק-אין 1</span></div>
+        <div class="flline"><span>4:25 שע׳ · ישירה</span></div>
+        <div class="flpt"><b>17:00</b><span>TLV · טרמינל 3</span></div>
+      </div>
+      <a class="navbtn" href="https://www.flightradar24.com/data/flights/lx252" target="_blank" rel="noopener">${icNav} מעקב חי · עיכובים ושינויים</a>
+      <div class="links">
+        <a class="lnk" href="https://www.google.com/search?q=LX252+flight+status" target="_blank" rel="noopener">${icLink} סטטוס LX252 בגוגל</a>
+        <a class="lnk" href="https://www.swiss.com/gb/en/prepare/flight-status" target="_blank" rel="noopener">${icLink} סטטוס באתר SWISS</a>
+      </div>
+      <div class="tips">
+        <div class="t-label">טיפים לטיסה חזור</div>
+        <div class="tip general"><span class="who">כולם</span><div>יציאה מהמלון עד <b>07:45</b>: ~1:45 נסיעה לציריך + החזרת רכב + צ׳ק-אין. מרווח בריא לשישי בבוקר.</div></div>
+        <div class="tip general"><span class="who">הורים</span><div>SWISS בציריך = אזור Check-in 1. עמדות משפחה זמינות — לשאול אם התור ארוך.</div></div>
+        <div class="tip"><span class="who">דניאל 👶</span><div>טיסת צהריים — מתוזמנת בול לשנ״צ. בקבוק/הנקה בהמראה עוזר לאוזניים.</div></div>
+        <div class="tip"><span class="who">בן 🧒</span><div>בטרמינל בציריך יש אזור משחקים ליד השערים — לחפש את ה-Family Zone.</div></div>
+      </div>
+    </div>
+    <div class="note"><b>ניהול ההזמנה 🔒</b> — קוד ההזמנה נמצא במייל האישור מ-SWISS (לא פרסמנו אותו כאן — העמוד ציבורי). לשינויים וצ׳ק-אין: אתר/אפליקציית SWISS ← Manage Booking, עם קוד ההזמנה + שם משפחה. צ׳ק-אין אונליין נפתח 23 שעות לפני הטיסה.
+      <div class="links"><a class="lnk" href="https://www.swiss.com/" target="_blank" rel="noopener">${icLink} אתר SWISS</a></div>
     </div>`;}
  },
  {
   id:"day-1", tab:"יום 1", scene:"falls",
   render(){ return `
     ${scene("falls")}
-    <div class="day-head"><div class="eyebrow">יום ראשון · נחיתה רכה</div><h2>מפלי טודנאו</h2></div>
+    <div class="day-head"><div class="eyebrow">יום ראשון 23.8 · נחיתה רכה</div><h2>מפלי טודנאו</h2></div>
     <div class="card">
       <span class="slot">בוקר · בחוץ</span>
       <h3>Todtnauer Wasserfälle</h3>
@@ -497,7 +579,7 @@ const DAYS = [
   id:"day-2", tab:"יום 2", scene:"park",
   render(){ return `
     ${scene("park")}
-    <div class="day-head"><div class="eyebrow">יום שני · היום הגדול</div><h2>שטיינווסן פארק</h2></div>
+    <div class="day-head"><div class="eyebrow">יום שני 24.8 · היום הגדול</div><h2>שטיינווסן פארק</h2></div>
     <div class="card">
       <span class="slot">בוקר · בחוץ</span>
       <h3>Steinwasen Park</h3>
@@ -530,7 +612,7 @@ const DAYS = [
   id:"day-3", tab:"יום 3", scene:"magic",
   render(){ return `
     ${scene("magic")}
-    <div class="day-head"><div class="eyebrow">יום שלישי · הרפתקה קסומה</div><h2>שביל היער הקסום · ברנאו</h2></div>
+    <div class="day-head"><div class="eyebrow">יום שלישי 25.8 · הרפתקה קסומה</div><h2>שביל היער הקסום · ברנאו</h2></div>
     <div class="card">
       <span class="slot">בוקר · בחוץ</span>
       <h3>Zauberwald-Pfad Bernau</h3>
@@ -563,7 +645,7 @@ const DAYS = [
   id:"day-4", tab:"יום 4", scene:"lake",
   render(){ return `
     ${scene("lake")}
-    <div class="day-head"><div class="eyebrow">יום רביעי · אגם וגלידה</div><h2>אגם טיטיזי</h2></div>
+    <div class="day-head"><div class="eyebrow">יום רביעי 26.8 · אגם וגלידה</div><h2>אגם טיטיזי</h2></div>
     <div class="card">
       <span class="slot">בוקר · בחוץ</span>
       <h3>Titisee · הטיילת והשיט</h3>
@@ -612,7 +694,7 @@ const DAYS = [
   id:"day-5", tab:"יום 5", scene:"summit",
   render(){ return `
     ${scene("summit")}
-    <div class="day-head"><div class="eyebrow">יום חמישי · יום הפסגה</div><h2>רכבל פלדברג + הינטרצרטן</h2></div>
+    <div class="day-head"><div class="eyebrow">יום חמישי 27.8 · יום הפסגה</div><h2>רכבל פלדברג + הינטרצרטן</h2></div>
     <div class="card">
       <span class="slot">בוקר · בחוץ</span>
       <h3>Feldbergbahn · רכבל פלדברג</h3>
