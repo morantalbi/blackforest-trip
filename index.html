@@ -358,6 +358,26 @@ function scene(kind){
       <circle cx="352" cy="66" r="13" fill="#E7A44C"/>
       <path d="M290 100 q-30 12 -34 40 q22 4 40 -14" fill="#5E9E60"/>
     </svg>`,
+    car: `<svg viewBox="0 0 640 240" role="img" aria-label="איור רכב שטח בכביש הררי" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="g9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE0D0"/><stop offset="1" stop-color="#9CBFA4"/></linearGradient></defs>
+      <rect width="640" height="240" fill="url(#g9)"/>
+      <polygon points="0,190 130,90 260,190" fill="#4E7F6A"/>
+      <polygon points="330,190 460,70 600,190" fill="#3A6A55"/>
+      <polygon points="60,190 110,130 160,190" fill="#2F6047"/>
+      <rect y="185" width="640" height="55" fill="#5B6660"/>
+      <line x1="0" y1="210" x2="640" y2="210" stroke="#E8E2CF" stroke-width="4" stroke-dasharray="26 20"/>
+      <g>
+        <rect x="240" y="132" width="160" height="44" rx="12" fill="#2F6047"/>
+        <path d="M262 136 q14 -26 44 -26 h44 q30 0 44 26Z" fill="#3A7358"/>
+        <rect x="286" y="116" width="30" height="18" rx="4" fill="#BFDCE8"/>
+        <rect x="326" y="116" width="30" height="18" rx="4" fill="#BFDCE8"/>
+        <rect x="228" y="150" width="12" height="14" rx="3" fill="#E8B84B"/>
+        <rect x="400" y="150" width="8" height="14" rx="3" fill="#C25B4E"/>
+        <circle cx="280" cy="180" r="17" fill="#26302B"/><circle cx="280" cy="180" r="7" fill="#9AA5A0"/>
+        <circle cx="366" cy="180" r="17" fill="#26302B"/><circle cx="366" cy="180" r="7" fill="#9AA5A0"/>
+        <rect x="300" y="98" width="46" height="8" rx="4" fill="#6B4A2E"/>
+      </g>
+    </svg>`,
     flight: `<svg viewBox="0 0 640 240" role="img" aria-label="איור מטוס מעל האלפים" xmlns="http://www.w3.org/2000/svg">
       <defs><linearGradient id="g8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFD7EA"/><stop offset="1" stop-color="#93B7D3"/></linearGradient></defs>
       <rect width="640" height="240" fill="url(#g8)"/>
@@ -484,6 +504,7 @@ const DAYS = [
     <div class="day-head"><div class="eyebrow">השבוע במבט אחד</div><h2>תוכנית הימים</h2></div>
     <div class="weekgrid">
       <button class="wk" data-goto="flights"><span class="n">✈️</span><span class="w"><b>הטיסות · SWISS</b><span>הגעה שבת 22.8 · חזרה שישי 28.8</span></span></button>
+      <button class="wk" data-goto="car"><span class="n">🚗</span><span class="w"><b>הרכב · Alamo</b><span>SUV משפחתי · איסוף והחזרה בציריך</span></span></button>
       ${[["1","מפלי טודנאו","טיול מפלים קליל ומוצל"],["2","שטיינווסן פארק","מתקנים, חיות ורכבת הרים"],["3","שביל היער הקסום","תחנות משחק מעץ בברנאו"],["4","אגם טיטיזי","שיט, גלידה וגן שעשועים"],["5","רכבל פלדברג","תצפית פסגה + הינטרצרטן"],["☔","גיבוי לגשם","פארק המים Badeparadies"]]
         .map((d,i)=>`<button class="wk" data-goto="${i<5?"day-"+(i+1):"rain"}"><span class="n">${d[0]}</span><span class="w"><b>${d[1]}</b><span>${d[2]}</span></span></button>`).join("")}
     </div>`;}
@@ -531,7 +552,7 @@ const DAYS = [
       </div>
       <div class="tips">
         <div class="t-label">טיפים לטיסה חזור</div>
-        <div class="tip general"><span class="who">כולם</span><div>יציאה מהמלון עד <b>07:45</b>: ~1:45 נסיעה לציריך + החזרת רכב + צ׳ק-אין. מרווח בריא לשישי בבוקר.</div></div>
+        <div class="tip general"><span class="who">כולם</span><div>יציאה מהמלון עד <b>06:00</b> — החזרת הרכב בציריך קבועה ל-08:00 (פרטים בטאב 🚗), ומשם צ׳ק-אין רגוע.</div></div>
         <div class="tip general"><span class="who">הורים</span><div>SWISS בציריך = אזור Check-in 1. עמדות משפחה זמינות — לשאול אם התור ארוך.</div></div>
         <div class="tip"><span class="who">דניאל 👶</span><div>טיסת צהריים — מתוזמנת בול לשנ״צ. בקבוק/הנקה בהמראה עוזר לאוזניים.</div></div>
         <div class="tip"><span class="who">בן 🧒</span><div>בטרמינל בציריך יש אזור משחקים ליד השערים — לחפש את ה-Family Zone.</div></div>
@@ -539,6 +560,67 @@ const DAYS = [
     </div>
     <div class="note"><b>ניהול ההזמנה 🔒</b> — קוד ההזמנה נמצא במייל האישור מ-SWISS (לא פרסמנו אותו כאן — העמוד ציבורי). לשינויים וצ׳ק-אין: אתר/אפליקציית SWISS ← Manage Booking, עם קוד ההזמנה + שם משפחה. צ׳ק-אין אונליין נפתח 23 שעות לפני הטיסה.
       <div class="links"><a class="lnk" href="https://www.swiss.com/" target="_blank" rel="noopener">${icLink} אתר SWISS</a></div>
+    </div>`;}
+ },
+ {
+  id:"car", tab:"🚗 רכב", scene:"car",
+  render(){ return `
+    ${scene("car")}
+    <div class="day-head"><div class="eyebrow">Alamo / Enterprise · נמל התעופה ציריך</div><h2>הרכב השכור</h2></div>
+    <div class="card">
+      <span class="slot">איסוף · שבת 22.8 · 22:00</span>
+      <h3>איסוף בנמל התעופה ציריך</h3>
+      <div class="where">Car Rental Center · קומה 1 של ה-Airport Center · פתוח עד 23:30</div>
+      <p>אחרי הנחיתה (20:40) עוקבים אחרי שלטי <b>"Mietwagen / Rental Car"</b> אל ה-Car Rental Center. ניגשים לדלפק Alamo/Enterprise — יש לכם Accelerated Check-in, אז זה מהיר. <b>לא הולכים ישר לרכב</b> — קודם דלפק, מקבלים חוזה, ואז לרכב.</p>
+      <div class="stats">
+        <div class="stat"><b>22:00</b><span>שעת איסוף</span></div>
+        <div class="stat"><b>06:00–23:30</b><span>שעות הדלפק</span></div>
+      </div>
+      <div class="tips">
+        <div class="t-label">בדלפק — לא לשכוח</div>
+        <div class="tip general"><span class="who">הורים</span><div>רישיונות נהיגה של <b>שני</b> הנהגים (נהג נוסף רשום בהזמנה) + כרטיס אשראי של הנהג הראשי. התשלום בדלפק.</div></div>
+        <div class="tip general"><span class="who">הורים</span><div>לוודא בדלפק שמותר לחצות את הגבול לגרמניה (נוסעים לפלדברג) — בדרך כלל מאושר, אבל חייב להיות רשום.</div></div>
+        <div class="tip general"><span class="who">הורים</span><div>לשאול מה גובה ההשתתפות העצמית — CDW/TP כלולים, אבל בדרך כלל עם Excess. שדרוג לכיסוי מלא אפשרי בדלפק.</div></div>
+        <div class="tip"><span class="who">בן 🧒</span><div>בוסטר הוזמן עבורו — לוודא שקיבלתם אותו לפני היציאה מהחניון.</div></div>
+        <div class="tip"><span class="who">דניאל 👶</span><div>כיסא ילדים הוזמן — להתקין בנחת בחניון, לא בלחץ. הצוות לא מתקין (מגבלה משפטית), אבל ישמח להסביר.</div></div>
+        <div class="tip general"><span class="who">כולם</span><div>לצלם את הרכב מכל הכיוונים (כולל גג וחישוקים) לפני היציאה — ולסמן כל שריטה בטופס.</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="slot">הרכב</span>
+      <h3>Nissan X-Trail או דומה · SUV משפחתי</h3>
+      <div class="where">אוטומטי · בנזין · מיזוג · ק״מ ללא הגבלה</div>
+      <ul class="clean">
+        <li><b>ביטוח CDW + הגנת גניבה (TP)</b> — כלולים במחיר.</li>
+        <li><b>בוסטר + כיסא ילדים</b> — מוזמנים ומחכים בדלפק.</li>
+        <li><b>נהג נוסף</b> — כלול בהזמנה (שניכם יכולים לנהוג).</li>
+        <li><b>סה״כ משוער: ‏CHF 641.58</b> (כ־$812) — תשלום בדלפק, לא שולם מראש.</li>
+      </ul>
+      <div class="tips">
+        <div class="t-label">כדאי לדעת</div>
+        <div class="tip general"><span class="who">כולם</span><div>הוויניֶטה השוויצרית (אגרת כבישים מהירים) כלולה ברכב שכור בשוויץ; בגרמניה אין אגרה כלל.</div></div>
+        <div class="tip general"><span class="who">הורים</span><div>מדיניות דלק: לרוב Full-to-Full — לוודא בדלפק, ולתדלק מלא לפני ההחזרה (יש תחנה ליד השדה).</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="slot">החזרה · שישי 28.8 · 08:00</span>
+      <h3>החזרה בנמל התעופה ציריך</h3>
+      <div class="where">Parking 3 · ביתן ההחזרה של Alamo / Enterprise / National</div>
+      <p>בהתקרבות לשדה עוקבים אחרי שלטי <b>"Abflug / Rental Car Return"</b> ונכנסים ל-<b>Parking 3</b> — שם ביתן ההחזרה. משם הליכה קצרה לטרמינל, בדיוק בזמן לצ׳ק-אין לטיסה של 11:35.</p>
+      <div class="stats">
+        <div class="stat"><b>08:00</b><span>שעת החזרה</span></div>
+        <div class="stat"><b>~1:45</b><span>נסיעה מהמלון</span></div>
+      </div>
+      <button class="navbtn" data-nav="החזרת רכב · Parking 3, נמל התעופה ציריך" data-addr="Rental Car Return, Parking 3, Zurich Airport, 8058 Kloten, Switzerland">${icNav} נווט אל נקודת ההחזרה</button>
+      <div class="tips">
+        <div class="t-label">בוקר ההחזרה</div>
+        <div class="tip general"><span class="who">כולם</span><div>יציאה מהמלון עד <b>06:00</b> — נסיעה, תדלוק והחזרה עד 08:00.</div></div>
+        <div class="tip general"><span class="who">הורים</span><div>לרוקן הכול (כולל תא מטען, כיסאות הילדים חוזרים לדלפק) ולצלם את הרכב וקריאת הדלק בהחזרה.</div></div>
+        <div class="tip"><span class="who">בן 🧒</span><div>ארוחת בוקר לדרך — הבופה במלון עוד לא פתוח כשיוצאים. לבקש מהמלון חבילת בוקר יום לפני.</div></div>
+      </div>
+    </div>
+    <div class="note"><b>מספר אישור 🔒</b> — נמצא במייל האישור של Alamo (לא מפורסם כאן — העמוד ציבורי). טלפון הסניף בציריך: <span dir="ltr">0848 445 522</span>.
+      <div class="links"><a class="lnk" href="https://www.alamo.com/" target="_blank" rel="noopener">${icLink} אתר Alamo</a></div>
     </div>`;}
  },
  {
