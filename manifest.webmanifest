@@ -1,0 +1,16 @@
+{
+  "name": "היער השחור · טיול משפחתי",
+  "short_name": "היער השחור",
+  "description": "תוכנית הטיול המשפחתי ליער השחור — ימים, טיסות, רכב וניווט",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "he",
+  "background_color": "#F1F4EE",
+  "theme_color": "#2F6047",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

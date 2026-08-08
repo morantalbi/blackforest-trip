@@ -4,6 +4,10 @@
 <meta name="theme-color" content="#2F6047">
 <meta charset="utf-8">
 <title>היער השחור · טיול משפחתי</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icon-180.png">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<meta name="apple-mobile-web-app-title" content="היער השחור">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
   :root{
@@ -134,6 +138,13 @@
     position:absolute; left:50%; top:-21px; transform:translateX(-50%);
     font-size:11.5px; color:var(--muted); white-space:nowrap; background:var(--card); padding:0 6px;
   }
+  .live{
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    background:var(--chip); border-radius:10px; padding:9px 12px; margin-top:12px; font-size:13px;
+  }
+  .live-dot{width:9px; height:9px; border-radius:50%; background:var(--muted); flex:0 0 auto}
+  .live-dot.on{background:#3FA26C; box-shadow:0 0 0 4px rgba(63,162,108,.22)}
+  .live-upd{margin-inline-start:auto; color:var(--muted); font-size:11px; font-variant-numeric:tabular-nums}
 
   .links{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
   .lnk{
@@ -545,10 +556,10 @@ const DAYS = [
         <div class="flline"><span>4:20 שע׳ · ישירה</span></div>
         <div class="flpt"><b>20:40</b><span>ZRH · ציריך</span></div>
       </div>
-      <a class="navbtn" href="https://www.flightradar24.com/data/flights/lx253" target="_blank" rel="noopener">${icNav} מעקב חי · עיכובים ושינויים</a>
+      <div class="live" data-callsign="SWR253"><span class="live-dot"></span> בודק מיקום חי…</div>
+      <a class="navbtn" href="https://www.google.com/search?q=LX253+flight+status" target="_blank" rel="noopener">${icNav} עיכובים, שערים וזמנים · גוגל</a>
       <div class="links">
-        <a class="lnk" href="https://www.google.com/search?q=LX253+flight+status" target="_blank" rel="noopener">${icLink} סטטוס LX253 בגוגל</a>
-        <a class="lnk" href="https://www.swiss.com/gb/en/prepare/flight-status" target="_blank" rel="noopener">${icLink} סטטוס באתר SWISS</a>
+        <a class="lnk" href="https://www.flightradar24.com/data/flights/lx253" target="_blank" rel="noopener">${icLink} מפה חיה · Flightradar24</a>
       </div>
       <div class="tips">
         <div class="t-label">טיפים לטיסה הלוך</div>
@@ -567,10 +578,10 @@ const DAYS = [
         <div class="flline"><span>4:25 שע׳ · ישירה</span></div>
         <div class="flpt"><b>17:00</b><span>TLV · טרמינל 3</span></div>
       </div>
-      <a class="navbtn" href="https://www.flightradar24.com/data/flights/lx252" target="_blank" rel="noopener">${icNav} מעקב חי · עיכובים ושינויים</a>
+      <div class="live" data-callsign="SWR252"><span class="live-dot"></span> בודק מיקום חי…</div>
+      <a class="navbtn" href="https://www.google.com/search?q=LX252+flight+status" target="_blank" rel="noopener">${icNav} עיכובים, שערים וזמנים · גוגל</a>
       <div class="links">
-        <a class="lnk" href="https://www.google.com/search?q=LX252+flight+status" target="_blank" rel="noopener">${icLink} סטטוס LX252 בגוגל</a>
-        <a class="lnk" href="https://www.swiss.com/gb/en/prepare/flight-status" target="_blank" rel="noopener">${icLink} סטטוס באתר SWISS</a>
+        <a class="lnk" href="https://www.flightradar24.com/data/flights/lx252" target="_blank" rel="noopener">${icLink} מפה חיה · Flightradar24</a>
       </div>
       <div class="tips">
         <div class="t-label">טיפים לטיסה חזור</div>
@@ -1056,6 +1067,34 @@ if(bpInput){
   });
 }
 bpRender();
+
+/* live flight position via airplanes.live open ADS-B API (no key, CORS-open) */
+async function refreshLive(){
+  const els = document.querySelectorAll(".live[data-callsign]");
+  if(!els.length) return;
+  const time = new Date().toLocaleTimeString("he-IL", {hour:"2-digit", minute:"2-digit"});
+  for(const el of els){
+    try{
+      const r = await fetch("https://api.airplanes.live/v2/callsign/" + el.dataset.callsign);
+      const d = await r.json();
+      const ac = d.ac && d.ac.find(a=>a.alt_baro !== undefined);
+      if(ac && ac.alt_baro !== "ground"){
+        const alt = Math.round((ac.alt_baro || 0) * 0.3048).toLocaleString("he-IL");
+        const spd = ac.gs ? Math.round(ac.gs * 1.852) : null;
+        el.innerHTML = `<span class="live-dot on"></span> המטוס באוויר עכשיו · גובה ${alt} מ׳${spd ? " · " + spd + " קמ״ש" : ""} <span class="live-upd">עודכן ${time}</span>`;
+      } else if(ac){
+        el.innerHTML = `<span class="live-dot on"></span> המטוס על הקרקע (מאותר) <span class="live-upd">עודכן ${time}</span>`;
+      } else {
+        el.innerHTML = `<span class="live-dot"></span> הטיסה לא באוויר / לא אותרה כרגע <span class="live-upd">עודכן ${time}</span>`;
+      }
+    }catch(e){
+      el.innerHTML = `<span class="live-dot"></span> מעקב מיקום חי לא זמין כרגע`;
+    }
+  }
+}
+refreshLive();
+setInterval(refreshLive, 120000);
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) refreshLive(); });
 
 /* offline: cache the app shell so passes are reachable with no signal */
 if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){
