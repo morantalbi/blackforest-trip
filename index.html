@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="theme-color" content="#2F6047">
+<meta charset="utf-8">
+<title>היער השחור · טיול משפחתי</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root{
+    --bg:#F1F4EE; --card:#FFFFFF; --ink:#1F2B24; --muted:#5C6B60;
+    --line:#DCE4DA; --pine:#2F6047; --pine-ink:#24493A; --chip:#E7EEE4;
+    --amber:#B87718; --amber-bg:#FBF3E3; --sheet-scrim:rgba(20,30,24,.45);
+    --shadow:0 1px 2px rgba(31,43,36,.06),0 6px 18px rgba(31,43,36,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121814; --card:#1A231D; --ink:#E8EEE7; --muted:#9DAF9F;
+      --line:#2A362D; --pine:#6FA98B; --pine-ink:#8FC4A8; --chip:#233029;
+      --amber:#E0A84E; --amber-bg:#2A2418; --sheet-scrim:rgba(0,0,0,.6);
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#121814; --card:#1A231D; --ink:#E8EEE7; --muted:#9DAF9F;
+    --line:#2A362D; --pine:#6FA98B; --pine-ink:#8FC4A8; --chip:#233029;
+    --amber:#E0A84E; --amber-bg:#2A2418; --sheet-scrim:rgba(0,0,0,.6);
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.35);
+  }
+  :root[data-theme="light"]{
+    --bg:#F1F4EE; --card:#FFFFFF; --ink:#1F2B24; --muted:#5C6B60;
+    --line:#DCE4DA; --pine:#2F6047; --pine-ink:#24493A; --chip:#E7EEE4;
+    --amber:#B87718; --amber-bg:#FBF3E3; --sheet-scrim:rgba(20,30,24,.45);
+    --shadow:0 1px 2px rgba(31,43,36,.06),0 6px 18px rgba(31,43,36,.07);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:15.5px; line-height:1.6; direction:rtl;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+
+  header.app{
+    padding:calc(env(safe-area-inset-top) + 18px) 18px 10px;
+    max-width:640px; margin:0 auto;
+  }
+  .app h1{margin:0; font-size:27px; font-weight:800; letter-spacing:-.02em; text-wrap:balance}
+  .app .sub{color:var(--muted); font-size:13.5px; margin-top:2px}
+
+  nav.tabs{
+    position:sticky; top:0; z-index:30; background:var(--bg);
+    border-bottom:1px solid var(--line);
+    padding:8px 12px calc(8px);
+  }
+  .tabs .row{
+    display:flex; gap:6px; overflow-x:auto; max-width:640px; margin:0 auto;
+    scrollbar-width:none; -webkit-overflow-scrolling:touch;
+  }
+  .tabs .row::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto; border:1px solid var(--line); background:var(--card);
+    color:var(--ink); border-radius:999px; padding:7px 14px; font-size:13.5px;
+    font-weight:650; cursor:pointer; font-family:inherit; white-space:nowrap;
+  }
+  .tab:focus-visible{outline:2px solid var(--pine); outline-offset:2px}
+  .tab[aria-selected="true"]{background:var(--pine); border-color:var(--pine); color:#fff}
+  :root[data-theme="dark"] .tab[aria-selected="true"],
+  .tab[aria-selected="true"]{color:#fff}
+  @media (prefers-color-scheme: dark){ .tab[aria-selected="true"]{color:#0F1712} }
+  :root[data-theme="dark"] .tab[aria-selected="true"]{color:#0F1712}
+  :root[data-theme="light"] .tab[aria-selected="true"]{color:#fff}
+
+  main{max-width:640px; margin:0 auto; padding:16px 14px calc(env(safe-area-inset-bottom) + 60px)}
+  .page{display:none}
+  .page.active{display:block; animation:fadeUp .28s ease}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+
+  .banner{border-radius:16px; overflow:hidden; box-shadow:var(--shadow); line-height:0}
+  .banner svg{width:100%; height:auto; display:block}
+
+  .day-head{margin:14px 2px 4px}
+  .day-head .eyebrow{
+    font-size:12px; font-weight:700; letter-spacing:.08em; color:var(--pine);
+  }
+  .day-head h2{margin:2px 0 0; font-size:22px; font-weight:800; letter-spacing:-.015em; text-wrap:balance}
+
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:16px; margin-top:12px; box-shadow:var(--shadow);
+  }
+  .card h3{margin:0 0 4px; font-size:17.5px; font-weight:750; letter-spacing:-.01em}
+  .card .where{color:var(--muted); font-size:13px; margin-bottom:8px}
+  .card p{margin:8px 0}
+
+  .slot{
+    display:inline-block; font-size:11.5px; font-weight:750; letter-spacing:.06em;
+    color:var(--pine); background:var(--chip); border-radius:6px; padding:2px 9px; margin-bottom:8px;
+  }
+  .slot.hotel{color:var(--amber); background:var(--amber-bg)}
+
+  .stats{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 2px}
+  .stat{
+    display:flex; align-items:baseline; gap:5px; background:var(--chip);
+    border-radius:10px; padding:6px 11px; font-size:13px;
+  }
+  .stat b{font-variant-numeric:tabular-nums; font-size:14px}
+  .stat span{color:var(--muted); font-size:12px}
+
+  .navbtn{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    width:100%; margin-top:12px; padding:13px 16px; border:none; border-radius:12px;
+    background:var(--pine); color:#fff; font-family:inherit; font-size:15.5px; font-weight:750;
+    cursor:pointer;
+  }
+  @media (prefers-color-scheme: dark){ .navbtn{color:#0F1712} }
+  :root[data-theme="dark"] .navbtn{color:#0F1712}
+  :root[data-theme="light"] .navbtn{color:#fff}
+  .navbtn:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
+  .navbtn svg{flex:0 0 auto}
+
+  .links{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .lnk{
+    display:inline-flex; align-items:center; gap:6px;
+    border:1px solid var(--line); border-radius:999px; padding:6px 13px;
+    font-size:13px; font-weight:600; color:var(--pine-ink); text-decoration:none; background:transparent;
+  }
+  .lnk:focus-visible{outline:2px solid var(--pine); outline-offset:2px}
+  .lnk svg{opacity:.75}
+
+  .media{margin-top:12px}
+  .strip{
+    display:flex; gap:8px; overflow-x:auto; scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch; scrollbar-width:none; border-radius:12px;
+  }
+  .strip::-webkit-scrollbar{display:none}
+  .ph{flex:0 0 80%; scroll-snap-align:center; border-radius:12px; overflow:hidden; display:block; background:var(--chip)}
+  .strip .ph:only-child{flex-basis:100%}
+  .ph img{width:100%; height:180px; object-fit:cover; display:block}
+  .credit{color:var(--muted); font-size:11px; margin-top:5px}
+  .video{
+    position:relative; display:block; width:100%; margin-top:10px; padding:0;
+    border:none; border-radius:12px; overflow:hidden; cursor:pointer;
+    background:linear-gradient(135deg,#1C3328,#2F6047); aspect-ratio:16/9; font-family:inherit;
+    text-decoration:none;
+  }
+  a.video.noembed{display:flex; align-items:center; gap:12px; padding:12px 14px; aspect-ratio:auto}
+  a.video.noembed .playbtn{position:static; width:44px; height:44px; margin:0; flex:0 0 auto}
+  a.video.noembed .vlabel{position:static; padding:0; background:none; flex:1}
+  .video:focus-visible{outline:2px solid var(--pine); outline-offset:2px}
+  .video img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; opacity:.9}
+  .video .playbtn{
+    position:absolute; inset:0; margin:auto; width:58px; height:58px; border-radius:50%;
+    background:rgba(16,24,19,.78); color:#fff; display:grid; place-items:center;
+  }
+  .video .vlabel{
+    position:absolute; right:0; left:0; bottom:0; padding:24px 12px 9px; color:#fff;
+    font-size:13px; font-weight:650; text-align:right;
+    background:linear-gradient(transparent, rgba(8,14,10,.88));
+  }
+  .video-frame{width:100%; aspect-ratio:16/9; border:0; border-radius:12px; margin-top:10px; display:block; background:#000}
+  .tips{margin-top:12px; border-top:1px dashed var(--line); padding-top:10px}
+  .tips .t-label{font-size:12px; font-weight:750; letter-spacing:.07em; color:var(--amber); margin-bottom:6px}
+  .tip{display:flex; gap:9px; align-items:flex-start; padding:5px 0; font-size:14px}
+  .tip .who{
+    flex:0 0 auto; font-size:11.5px; font-weight:700; border-radius:6px; padding:1px 8px; margin-top:2px;
+    background:var(--amber-bg); color:var(--amber); white-space:nowrap;
+  }
+  .tip.general .who{background:var(--chip); color:var(--pine-ink)}
+
+  .note{
+    border-radius:14px; border:1px solid var(--line); background:var(--amber-bg);
+    padding:12px 15px; margin-top:12px; font-size:14px;
+  }
+  .note b{color:var(--amber)}
+
+  ul.clean{margin:8px 0 0; padding:0 18px 0 0}
+  ul.clean li{margin:5px 0}
+
+  .weekgrid{display:grid; gap:8px; margin-top:12px}
+  .wk{
+    display:flex; align-items:center; gap:12px; background:var(--card);
+    border:1px solid var(--line); border-radius:14px; padding:12px 14px; width:100%;
+    font-family:inherit; font-size:14.5px; color:var(--ink); cursor:pointer; text-align:right;
+    box-shadow:var(--shadow);
+  }
+  .wk:focus-visible{outline:2px solid var(--pine); outline-offset:2px}
+  .wk .n{
+    flex:0 0 auto; width:34px; height:34px; border-radius:10px; display:grid; place-items:center;
+    background:var(--chip); color:var(--pine-ink); font-weight:800; font-size:15px;
+    font-variant-numeric:tabular-nums;
+  }
+  .wk .w{flex:1 1 auto}
+  .wk .w b{display:block; font-weight:750}
+  .wk .w span{color:var(--muted); font-size:12.5px}
+
+  /* bottom sheet */
+  .scrim{
+    position:fixed; inset:0; background:var(--sheet-scrim); z-index:50;
+    opacity:0; pointer-events:none; transition:opacity .2s ease;
+  }
+  .scrim.open{opacity:1; pointer-events:auto}
+  .sheet{
+    position:fixed; z-index:51; left:0; right:0; bottom:0;
+    max-width:640px; margin:0 auto;
+    background:var(--card); border-radius:20px 20px 0 0; border:1px solid var(--line); border-bottom:none;
+    padding:18px 18px calc(env(safe-area-inset-bottom) + 18px);
+    transform:translateY(105%); transition:transform .25s ease;
+  }
+  .sheet.open{transform:none}
+  .sheet .grab{width:38px; height:4px; border-radius:99px; background:var(--line); margin:0 auto 12px}
+  .sheet h4{margin:0 0 2px; font-size:17px; font-weight:800}
+  .sheet .addr{color:var(--muted); font-size:13px; margin-bottom:14px; direction:ltr; text-align:right}
+  .sheet a.navapp{
+    display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--ink);
+    border:1px solid var(--line); border-radius:14px; padding:13px 15px; margin-top:9px; font-weight:700;
+  }
+  .sheet a.navapp:focus-visible{outline:2px solid var(--pine); outline-offset:2px}
+  .navapp .ic{
+    width:38px; height:38px; border-radius:11px; display:grid; place-items:center; color:#fff; flex:0 0 auto;
+  }
+  .ic.waze{background:#33CCFF}
+  .ic.gmap{background:#34A853}
+  .sheet .cancel{
+    width:100%; margin-top:14px; padding:11px; border:none; border-radius:12px;
+    background:var(--chip); color:var(--ink); font-family:inherit; font-size:14.5px; font-weight:650; cursor:pointer;
+  }
+</style>
+
+</head>
+<body>
+<header class="app">
+  <h1>היער השחור · טיול משפחתי</h1>
+  <div class="sub">5 ימים · Feldberger Hof, פלדברג · ההורים, בן (5) ודניאל (1.9)</div>
+</header>
+
+<nav class="tabs" aria-label="ימי הטיול">
+  <div class="row" role="tablist" id="tabbar"></div>
+</nav>
+
+<main id="pages" aria-live="polite"></main>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="grab"></div>
+  <h4 id="sheet-title"></h4>
+  <div class="addr" id="sheet-addr"></div>
+  <a class="navapp" id="go-waze" target="_blank" rel="noopener">
+    <span class="ic waze"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3C7 3 3.5 6.6 3.5 11c0 2.9-1 4.2-2 4.9 1 1.6 2.9 1.7 4 1.4A8.9 8.9 0 0 0 12 20c5 0 8.5-3.7 8.5-8.5S17 3 12 3Z" stroke="#fff" stroke-width="1.8"/><circle cx="9.3" cy="10" r="1.1" fill="#fff"/><circle cx="14.7" cy="10" r="1.1" fill="#fff"/><path d="M9 13.4c.7 1 1.7 1.6 3 1.6s2.3-.6 3-1.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+    <span>ניווט ב־Waze</span>
+  </a>
+  <a class="navapp" id="go-gmaps" target="_blank" rel="noopener">
+    <span class="ic gmap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0c0 5 6.5 11 6.5 11Z" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="10" r="2.4" fill="#fff"/></svg></span>
+    <span>ניווט ב־Google Maps</span>
+  </a>
+  <button class="cancel" id="sheet-cancel">ביטול</button>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- scene illustrations (per-day SVG banners) ---------- */
+function scene(kind){
+  const scenes = {
+    falls: `<svg viewBox="0 0 640 240" role="img" aria-label="איור מפל ביער" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3DA"/><stop offset="1" stop-color="#7FBFAF"/></linearGradient></defs>
+      <rect width="640" height="240" fill="url(#g1)"/>
+      <polygon points="0,240 0,120 140,55 260,140 260,240" fill="#2F6047" opacity=".85"/>
+      <polygon points="640,240 640,100 500,40 360,150 360,240" fill="#2F6047" opacity=".85"/>
+      <polygon points="120,240 190,110 260,240" fill="#24493A"/>
+      <polygon points="380,240 455,95 530,240" fill="#24493A"/>
+      <rect x="285" y="60" width="70" height="180" rx="8" fill="#EAF6F3"/>
+      <rect x="300" y="60" width="12" height="180" fill="#CFEAE3"/>
+      <rect x="330" y="60" width="9" height="180" fill="#CFEAE3"/>
+      <ellipse cx="320" cy="228" rx="120" ry="16" fill="#EAF6F3" opacity=".9"/>
+      <circle cx="250" cy="222" r="6" fill="#fff" opacity=".8"/><circle cx="395" cy="226" r="5" fill="#fff" opacity=".8"/>
+    </svg>`,
+    park: `<svg viewBox="0 0 640 240" role="img" aria-label="איור פארק וחיות" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8ECC8"/><stop offset="1" stop-color="#9CC98A"/></linearGradient></defs>
+      <rect width="640" height="240" fill="url(#g2)"/>
+      <ellipse cx="320" cy="255" rx="400" ry="70" fill="#6FA05B"/>
+      <polygon points="60,205 105,95 150,205" fill="#2F6047"/><rect x="99" y="200" width="12" height="22" fill="#6B4A2E"/>
+      <polygon points="500,210 550,90 600,210" fill="#2F6047"/><rect x="544" y="205" width="12" height="22" fill="#6B4A2E"/>
+      <path d="M220 150 q40 -95 80 0 q30 8 22 42 h-124 q-10 -32 22 -42Z" fill="#B0703A"/>
+      <circle cx="260" cy="118" r="20" fill="#B0703A"/><circle cx="252" cy="114" r="2.6" fill="#3B2A1B"/><circle cx="268" cy="114" r="2.6" fill="#3B2A1B"/>
+      <path d="M246 100 l-8 -14 M274 100 l8 -14" stroke="#8A5527" stroke-width="6" stroke-linecap="round"/>
+      <rect x="380" y="140" width="90" height="52" rx="10" fill="#C9903F"/>
+      <circle cx="470" cy="150" r="17" fill="#C9903F"/><circle cx="476" cy="147" r="2.4" fill="#3B2A1B"/>
+      <rect x="390" y="188" width="10" height="22" fill="#A26E2D"/><rect x="448" y="188" width="10" height="22" fill="#A26E2D"/>
+    </svg>`,
+    magic: `<svg viewBox="0 0 640 240" role="img" aria-label="איור יער קסום" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE4D8"/><stop offset="1" stop-color="#8AB89E"/></linearGradient></defs>
+      <rect width="640" height="240" fill="url(#g3)"/>
+      <polygon points="40,240 95,60 150,240" fill="#24493A"/>
+      <polygon points="140,240 200,90 260,240" fill="#2F6047"/>
+      <polygon points="480,240 540,70 600,240" fill="#24493A"/>
+      <polygon points="400,240 455,110 510,240" fill="#2F6047"/>
+      <path d="M0 225 Q160 200 320 222 T640 218 V240 H0 Z" fill="#5E8F70"/>
+      <circle cx="320" cy="150" r="34" fill="#E8D9A8"/>
+      <polygon points="320,80 292,152 348,152" fill="#B85C4A"/>
+      <circle cx="311" cy="145" r="3" fill="#3B2A1B"/><circle cx="329" cy="145" r="3" fill="#3B2A1B"/>
+      <path d="M308 162 q12 10 24 0" stroke="#3B2A1B" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="255" cy="105" r="4" fill="#fff" opacity=".9"/><circle cx="390" cy="90" r="3" fill="#fff" opacity=".9"/><circle cx="370" cy="185" r="3.5" fill="#fff" opacity=".9"/>
+    </svg>`,
+    lake: `<svg viewBox="0 0 640 240" role="img" aria-label="איור אגם וסירה" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CBE4EE"/><stop offset="1" stop-color="#7FB6CD"/></linearGradient></defs>
+      <rect width="640" height="240" fill="url(#g4)"/>
+      <polygon points="0,150 110,55 230,150" fill="#4E7F6A"/>
+      <polygon points="180,150 320,35 470,150" fill="#3A6A55"/>
+      <polygon points="430,150 540,70 640,150" fill="#4E7F6A"/>
+      <rect y="150" width="640" height="90" fill="#3E7C9E"/>
+      <path d="M0 165 q40 8 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" stroke="#6FA6C2" stroke-width="4" fill="none" opacity=".7"/>
+      <path d="M250 195 q70 26 140 0 l-14 22 q-56 14 -112 0 Z" fill="#C9903F"/>
+      <rect x="312" y="150" width="7" height="48" fill="#8A5527"/>
+      <polygon points="319,152 372,188 319,188" fill="#EAF2EC"/>
+      <circle cx="540" cy="60" r="24" fill="#F3D588" opacity=".95"/>
+    </svg>`,
+    summit: `<svg viewBox="0 0 640 240" role="img" aria-label="איור רכבל ופסגה" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8DCEC"/><stop offset="1" stop-color="#93B7D3"/></linearGradient></defs>
+      <rect width="640" height="240" fill="url(#g5)"/>
+      <polygon points="0,240 170,70 340,240" fill="#4E7F6A"/>
+      <polygon points="120,240 170,70 200,110 240,240" fill="#3A6A55"/>
+      <polygon points="300,240 470,50 640,240" fill="#5E8F70"/>
+      <polygon points="447,78 470,50 493,78 483,90 457,90" fill="#EAF2EC"/>
+      <line x1="40" y1="60" x2="600" y2="150" stroke="#33424F" stroke-width="3"/>
+      <g transform="translate(280,96)"><line x1="18" y1="0" x2="18" y2="14" stroke="#33424F" stroke-width="3"/><rect y="14" width="36" height="30" rx="8" fill="#B85C4A"/><rect x="7" y="21" width="9" height="10" rx="2" fill="#F3E9E0"/><rect x="20" y="21" width="9" height="10" rx="2" fill="#F3E9E0"/></g>
+      <rect x="455" y="90" width="10" height="34" fill="#66513E"/><polygon points="444,96 476,96 460,74" fill="#B85C4A"/>
+      <circle cx="80" cy="50" r="20" fill="#F3D588" opacity=".95"/>
+    </svg>`,
+    rain: `<svg viewBox="0 0 640 240" role="img" aria-label="איור פארק מים" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="g6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9CBD8"/><stop offset="1" stop-color="#8FA9BC"/></linearGradient></defs>
+      <rect width="640" height="240" fill="url(#g6)"/>
+      <path d="M120 90 a34 34 0 0 1 66 -12 a28 28 0 0 1 30 46 h-92 a26 26 0 0 1 -4 -34Z" fill="#EAF2F5"/>
+      <path d="M430 70 a30 30 0 0 1 58 -10 a25 25 0 0 1 26 41 h-80 a23 23 0 0 1 -4 -31Z" fill="#EAF2F5"/>
+      <line x1="160" y1="135" x2="150" y2="160" stroke="#EAF2F5" stroke-width="4" stroke-linecap="round"/>
+      <line x1="190" y1="135" x2="180" y2="160" stroke="#EAF2F5" stroke-width="4" stroke-linecap="round"/>
+      <line x1="470" y1="112" x2="460" y2="137" stroke="#EAF2F5" stroke-width="4" stroke-linecap="round"/>
+      <rect y="175" width="640" height="65" fill="#3E7C9E"/>
+      <path d="M0 188 q40 8 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" stroke="#6FA6C2" stroke-width="4" fill="none" opacity=".7"/>
+      <path d="M300 175 q10 -60 22 -90 q6 -16 20 -10 q12 6 6 22 q-14 32 -20 78Z" fill="#E7B95C"/>
+      <circle cx="352" cy="66" r="13" fill="#E7A44C"/>
+      <path d="M290 100 q-30 12 -34 40 q22 4 40 -14" fill="#5E9E60"/>
+    </svg>`,
+    home: `<svg viewBox="0 0 640 240" role="img" aria-label="איור מלון ביער" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="g7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE0D0"/><stop offset="1" stop-color="#93B79B"/></linearGradient></defs>
+      <rect width="640" height="240" fill="url(#g7)"/>
+      <polygon points="0,240 130,90 260,240" fill="#4E7F6A"/>
+      <polygon points="380,240 510,80 640,240" fill="#4E7F6A"/>
+      <polygon points="40,240 90,120 140,240" fill="#2F6047"/>
+      <polygon points="520,240 570,110 620,240" fill="#2F6047"/>
+      <rect x="230" y="120" width="180" height="100" rx="8" fill="#F0E7D8"/>
+      <polygon points="215,125 320,60 425,125" fill="#8A4A38"/>
+      <rect x="252" y="145" width="26" height="24" rx="4" fill="#7FB6CD"/>
+      <rect x="307" y="145" width="26" height="24" rx="4" fill="#7FB6CD"/>
+      <rect x="362" y="145" width="26" height="24" rx="4" fill="#7FB6CD"/>
+      <rect x="296" y="180" width="48" height="40" rx="5" fill="#6B4A2E"/>
+      <path d="M0 232 Q160 214 320 228 T640 224 V240 H0 Z" fill="#5E8F70"/>
+    </svg>`
+  };
+  return `<div class="banner">${scenes[kind]}</div>`;
+}
+
+/* ---------- icons ---------- */
+const icNav = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 20.5 21 12 16.5 3.5 21 12 2Z" fill="currentColor"/></svg>`;
+const icPlay = `<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg>`;
+const icLink = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10.5 13.5 20 4m0 0h-5.5M20 4v5.5M9 6H6.5A2.5 2.5 0 0 0 4 8.5v9A2.5 2.5 0 0 0 6.5 20h9a2.5 2.5 0 0 0 2.5-2.5V15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+const icCam = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="13.5" r="3.5" stroke="currentColor" stroke-width="2"/><path d="M8 7l1.2-2.4A1 1 0 0 1 10.1 4h3.8a1 1 0 0 1 .9.6L16 7" stroke="currentColor" stroke-width="2"/></svg>`;
+
+/* ---------- media helpers ---------- */
+function gallery(photos){
+  if(!photos || !photos.length) return "";
+  const items = photos.map(p=>
+    `<a class="ph" href="${p.page}" target="_blank" rel="noopener"><img src="${p.src}" alt="${p.alt||""}" loading="lazy"></a>`
+  ).join("");
+  return `<div class="media"><div class="strip">${items}</div><div class="credit">צילומים: Wikimedia Commons · הקשה על תמונה למקור ולקרדיט</div></div>`;
+}
+function video(id, label){
+  return `<button class="video" data-video="${id}" data-label="${label}" aria-label="נגן סרטון: ${label}">
+    <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">
+    <span class="playbtn"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg></span>
+    <span class="vlabel">${label}</span>
+  </button>`;
+}
+
+/* ---------- data ---------- */
+const HOTEL = {name:"Familotel Feldberger Hof", addr:"Dr.-Pilet-Spur 1, 79868 Feldberg, Germany"};
+
+/* verified Wikimedia Commons photos per site (src = hotlink URL, page = attribution) */
+const PHOTOS = {
+  hotel:[
+    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Feldberger%20Hof%20-%20panoramio.jpg?width=900", page:"https://commons.wikimedia.org/wiki/File:Feldberger_Hof_-_panoramio.jpg", alt:"מלון Feldberger Hof"},
+    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Morgenstimmung%20am%20Hotel%20Familotel%20Feldberger%20Hof%20-%20panoramio.jpg?width=900", page:"https://commons.wikimedia.org/wiki/File:Morgenstimmung_am_Hotel_Familotel_Feldberger_Hof_-_panoramio.jpg", alt:"בוקר במלון"},
+    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Landappbw%20773199%201822%20Hotel%20Feldberger%20Hof%20Feldberg.jpg?width=900", page:"https://commons.wikimedia.org/wiki/File:Landappbw_773199_1822_Hotel_Feldberger_Hof_Feldberg.jpg", alt:"המלון מבחוץ"}
+  ],
+  falls:[
+    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/00%200841%20Todtnauer%20Wasserfall%20-%20Schwarzwald.jpg?width=900", page:"https://commons.wikimedia.org/wiki/File:00_0841_Todtnauer_Wasserfall_-_Schwarzwald.jpg", alt:"מפלי טודנאו"},
+    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Todtnau%20Todtnauer%20Wasserfall%20Bild%201.jpg?width=900", page:"https://commons.wikimedia.org/wiki/File:Todtnau_Todtnauer_Wasserfall_Bild_1.jpg", alt:"המפל מקרוב"},
+    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Baden-W%C3%BCrttemberg%20Todtnauer%20Wasserfall%2002.jpg?width=900", page:"https://commons.wikimedia.org/wiki/File:Baden-W%C3%BCrttemberg_Todtnauer_Wasserfall_02.jpg", alt:"זרימת המים"}
+  ],
+  steinwasen:[
+    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/River%20Splash%20%C3%A0%20Steinwasen%20Park.JPG?width=900", page:"https://commons.wikimedia.org/wiki/File:River_Splash_%C3%A0_Steinwasen_Park.JPG", alt:"מתקן River Splash"},
+    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Space%20Runner%20%C3%A0%20Steinwasen%20Park.JPG?width=900", page:"https://commons.wikimedia.org/wiki/File:Space_Runner_%C3%A0_Steinwasen_Park.JPG", alt:"רכבת ההרים"},
+    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Steinwasen-Park%20-%20panoramio.jpg?width=900", page:"https://commons.wikimedia.org/wiki/File:Steinwasen-Park_-_panoramio.jpg", alt:"הפארק"}
+  ],
+  zauberwald:[
+    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Zauberwald%20Bernau%20Taubenmoos.jpg?width=900", page:"https://commons.wikimedia.org/wiki/File:Zauberwald_Bernau_Taubenmoos.jpg", alt:"היער הקסום"},
+    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Bernau%20im%20Schwarzwald%20Naturschutzgebiet%20Taubenmoos%20Zauberwald-Pfad%20Bild%2013.jpg?width=900", page:"https://commons.wikimedia.org/wiki/File:Bernau_im_Schwarzwald_Naturschutzgebiet_Taubenmoos_Zauberwald-Pfad_Bild_13.jpg", alt:"שביל היער הקסום"},
+    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Bernau%20im%20Schwarzwald%20mit%20Blick%20auf%20Bernau-Dorf.jpg?width=900", page:"https://commons.wikimedia.org/wiki/File:Bernau_im_Schwarzwald_mit_Blick_auf_Bernau-Dorf.jpg", alt:"עמק ברנאו"}
+  ],
+  titisee:[
+    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Titisee%2C%20Boote.jpg?width=900", page:"https://commons.wikimedia.org/wiki/File:Titisee,_Boote.jpg", alt:"סירות באגם טיטיזי"},
+    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Seestra%C3%9Fe%20in%20Titisee%20am%20fr%C3%BChen%20Morgen.jpg?width=900", page:"https://commons.wikimedia.org/wiki/File:Seestra%C3%9Fe_in_Titisee_am_fr%C3%BChen_Morgen.jpg", alt:"הטיילת"},
+    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Titisee%20General%20View.jpg?width=900", page:"https://commons.wikimedia.org/wiki/File:Titisee_General_View.jpg", alt:"מבט על האגם"}
+  ],
+  feldberg:[
+    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Feldbergbahn%20%2824103584636%29.jpg?width=900", page:"https://commons.wikimedia.org/wiki/File:Feldbergbahn_(24103584636).jpg", alt:"רכבל פלדברג"},
+    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Feldberg%20%28Schwarzwald%29%20Seebuck%20Feldbergturm%20Bild%201.jpg?width=900", page:"https://commons.wikimedia.org/wiki/File:Feldberg_(Schwarzwald)_Seebuck_Feldbergturm_Bild_1.jpg", alt:"מגדל התצפית"},
+    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Blick%20auf%20den%20Feldbergturm%20von%20Osten.jpg?width=900", page:"https://commons.wikimedia.org/wiki/File:Blick_auf_den_Feldbergturm_von_Osten.jpg", alt:"הפסגה"}
+  ],
+  hinterzarten:[
+    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Schwarzwald%20Hinterzarten%2001.jpg?width=900", page:"https://commons.wikimedia.org/wiki/File:Schwarzwald_Hinterzarten_01.jpg", alt:"הינטרצרטן"},
+    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Landappbw%201020152%201824%20Adlerweiher%20Adlerweiher%20Hinterzarten.jpg?width=900", page:"https://commons.wikimedia.org/wiki/File:Landappbw_1020152_1824_Adlerweiher_Adlerweiher_Hinterzarten.jpg", alt:"אגם Adlerweiher"},
+    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Kirchwiese%20Hinterzarten%2001.jpg?width=900", page:"https://commons.wikimedia.org/wiki/File:Kirchwiese_Hinterzarten_01.jpg", alt:"מרכז העיירה"}
+  ],
+  badeparadies:[
+    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Badeparadies%20Schwarzwald-Au%C3%9Fenansicht%202024.jpg?width=900", page:"https://commons.wikimedia.org/wiki/File:Badeparadies_Schwarzwald-Au%C3%9Fenansicht_2024.jpg", alt:"פארק המים מבחוץ"},
+    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Palmenoase%20%28Badeparadies%20Schwarzwald%20in%20Titisee%29%20im%20Jahr%202011%20-%20panoramio.jpg?width=900", page:"https://commons.wikimedia.org/wiki/File:Palmenoase_(Badeparadies_Schwarzwald_in_Titisee)_im_Jahr_2011_-_panoramio.jpg", alt:"כיפת ה-Palmenoase"},
+    {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Galaxy%20Schwarzwald%20%28Badeparadies%20Schwarzwald%20in%20Titisee%29%20-%20panoramio.jpg?width=900", page:"https://commons.wikimedia.org/wiki/File:Galaxy_Schwarzwald_(Badeparadies_Schwarzwald_in_Titisee)_-_panoramio.jpg", alt:"כיפת ה-Galaxy"}
+  ]
+};
+
+const DAYS = [
+ {
+  id:"home", tab:"בית", scene:"home",
+  render(){ return `
+    ${scene("home")}
+    <div class="day-head"><div class="eyebrow">הבסיס שלנו</div><h2>Feldberger Hof · פלדברג</h2></div>
+    <div class="card">
+      <span class="slot hotel">המלון</span>
+      <p>מלון משפחות למרגלות הפלדברג — בריכה, ג׳ימבורי ומתקנים. כל יום: אטרקציה אחת בבוקר (עד ~25 דק׳ נסיעה), חזרה בצהריים לארוחה, שנ״צ ובריכה.</p>
+      <button class="navbtn" data-nav="${HOTEL.name}" data-addr="${HOTEL.addr}">${icNav} נווט אל המלון</button>
+      ${gallery(PHOTOS.hotel)}
+      ${video("DkKWwt8b4A8","סיור במלון Feldberger Hof")}
+      <div class="links">
+        <a class="lnk" href="https://www.feldberger-hof.de/" target="_blank" rel="noopener">${icLink} אתר המלון</a>
+      </div>
+    </div>
+    <div class="note"><b>Hochschwarzwald Card 🎫</b> — שהייה של 2+ לילות מזכה בכרטיס (להפעיל במייל <u>לפני ההגעה</u>!). כולל חינם: רכבל פלדברג (יום 5), שיט בטיטיזי (יום 4), שטיינווסן פארק (יום 2), ו־30% הנחה ל־Badeparadies.
+      <div class="links"><a class="lnk" href="https://www.hochschwarzwald.de/en/red-card" target="_blank" rel="noopener">${icLink} כל הפרטים על הכרטיס</a></div>
+    </div>
+    <div class="day-head"><div class="eyebrow">השבוע במבט אחד</div><h2>תוכנית הימים</h2></div>
+    <div class="weekgrid">
+      ${[["1","מפלי טודנאו","טיול מפלים קליל ומוצל"],["2","שטיינווסן פארק","מתקנים, חיות ורכבת הרים"],["3","שביל היער הקסום","תחנות משחק מעץ בברנאו"],["4","אגם טיטיזי","שיט, גלידה וגן שעשועים"],["5","רכבל פלדברג","תצפית פסגה + הינטרצרטן"],["☔","גיבוי לגשם","פארק המים Badeparadies"]]
+        .map((d,i)=>`<button class="wk" data-goto="${i<5?"day-"+(i+1):"rain"}"><span class="n">${d[0]}</span><span class="w"><b>${d[1]}</b><span>${d[2]}</span></span></button>`).join("")}
+    </div>`;}
+ },
+ {
+  id:"day-1", tab:"יום 1", scene:"falls",
+  render(){ return `
+    ${scene("falls")}
+    <div class="day-head"><div class="eyebrow">יום ראשון · נחיתה רכה</div><h2>מפלי טודנאו</h2></div>
+    <div class="card">
+      <span class="slot">בוקר · בחוץ</span>
+      <h3>Todtnauer Wasserfälle</h3>
+      <div class="where">הכניסה התחתונה, ליד Aftersteg</div>
+      <p>טיול קליל ומוצל בלב היער לצד מפלים מרשימים וזרימת מים חזקה. מהחניה התחתונה שביל ישר ונוח (~450 מ׳) שהילדים הולכים בו לבד.</p>
+      <div class="stats">
+        <div class="stat"><b>15–20</b><span>דק׳ נסיעה</span></div>
+        <div class="stat"><b>1.5–2</b><span>שעות שהייה</span></div>
+      </div>
+      <button class="navbtn" data-nav="חניית המפלים (כניסה תחתונה)" data-addr="Haldenweide 2, 79674 Todtnau, Germany">${icNav} נווט אל המפלים</button>
+      ${gallery(PHOTOS.falls)}
+      ${video("WBIcFi2cHtE","טיול במפלי טודנאו")}
+      <div class="links">
+        <a class="lnk" href="https://www.todtnauer-wasserfaelle.de/" target="_blank" rel="noopener">${icLink} אתר המפלים</a>
+      </div>
+      <div class="tips">
+        <div class="t-label">טיפים ליום הזה</div>
+        <div class="tip"><span class="who">דניאל 👶</span><div>מנשא עדיף על עגלה — השביל נוח אבל יש קטעים סלעיים ליד המים.</div></div>
+        <div class="tip"><span class="who">בן 🧒</span><div>נעליים סגורות עם אחיזה — הסלעים ליד המפל רטובים וחלקים.</div></div>
+        <div class="tip general"><span class="who">כולם</span><div>חשוב: לנווט לכניסה <b>התחתונה</b> (Aftersteg) ולא לטודנאוברג למעלה — זו חניה אחרת!</div></div>
+        <div class="tip general"><span class="who">כולם</span><div>מוצל ונעים, אבל קרם הגנה חובה לדרך. מים ונשנושים לשביל.</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="slot hotel">אחה״צ · במלון</span>
+      <p>חזרה לארוחת צהריים, שנת צהריים לדניאל ובריכה.</p>
+      <p><b>אופציונלי:</b> שביל אנתוני הפיה (Wichtelpfad) — כשעה של דמויות עץ וגמדים, יוצא ממש מפתח המלון. מושלם אם נשאר כוח אחרי השנ״צ.</p>
+    </div>`;}
+ },
+ {
+  id:"day-2", tab:"יום 2", scene:"park",
+  render(){ return `
+    ${scene("park")}
+    <div class="day-head"><div class="eyebrow">יום שני · היום הגדול</div><h2>שטיינווסן פארק</h2></div>
+    <div class="card">
+      <span class="slot">בוקר · בחוץ</span>
+      <h3>Steinwasen Park</h3>
+      <div class="where">Oberried · כניסה חינם עם הכרטיס 🎫</div>
+      <p>פארק קומפקטי ומוצל שמותאם בול לגילאים שלנו: מתקנים עדינים, רכבת הרים קטנה בתוך מערה לבן (5), פינת ליטוף והאכלה, שבילי צפייה באיילים ודובים, וג׳ימבורי מקורה.</p>
+      <div class="stats">
+        <div class="stat"><b>~25</b><span>דק׳ נסיעה</span></div>
+        <div class="stat"><b>2.5–3</b><span>שעות שהייה</span></div>
+      </div>
+      <button class="navbtn" data-nav="Steinwasen Park" data-addr="Steinwasen 1, 79254 Oberried, Germany">${icNav} נווט אל הפארק</button>
+      ${gallery(PHOTOS.steinwasen)}
+      ${video("gRNZrSWaHxk","יום בשטיינווסן פארק")}
+      <div class="links">
+        <a class="lnk" href="https://www.steinwasen-park.de/" target="_blank" rel="noopener">${icLink} אתר הפארק</a>
+      </div>
+      <div class="tips">
+        <div class="t-label">טיפים ליום הזה</div>
+        <div class="tip general"><span class="who">כולם</span><div>להגיע <b>בשעת הפתיחה</b> — זה היום הארוך בחוץ; מקדימים את הקהל ואת השנ״צ של דניאל.</div></div>
+        <div class="tip"><span class="who">דניאל 👶</span><div>עגלה עוברת יפה בפארק; לקחת כובע — חלק מהשבילים בשמש.</div></div>
+        <div class="tip"><span class="who">בן 🧒</span><div>הרכבת במערה (Gletscherblitz) — שווה לעשות אותה מוקדם לפני שנהיה תור.</div></div>
+        <div class="tip general"><span class="who">הורים</span><div>מטבעות של 1€ למכונות אוכל לחיות — הילדים מתים על זה. לקחת חטיפים מהמלון לפני היציאה.</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="slot hotel">אחה״צ · במלון</span>
+      <p>חזרה בצהריים, שעת שינה וזמן בריכה חופשי.</p>
+    </div>`;}
+ },
+ {
+  id:"day-3", tab:"יום 3", scene:"magic",
+  render(){ return `
+    ${scene("magic")}
+    <div class="day-head"><div class="eyebrow">יום שלישי · הרפתקה קסומה</div><h2>שביל היער הקסום · ברנאו</h2></div>
+    <div class="card">
+      <span class="slot">בוקר · בחוץ</span>
+      <h3>Zauberwald-Pfad Bernau</h3>
+      <div class="where">התחלה מחניית Loipenzentrum / Steinernes Kreuz</div>
+      <p>מסלול חווייתי קצר (~2.5 ק״מ) ביער ירוק עם כ־15 תחנות משחק מעץ: גלגל מים בנחל, בקתת מכשפה, גשרי עץ ופסלי אגדות. מושלם לריצה של דניאל ולחקירה של בן.</p>
+      <div class="stats">
+        <div class="stat"><b>~20</b><span>דק׳ נסיעה</span></div>
+        <div class="stat"><b>1.5–2</b><span>שעות שהייה</span></div>
+      </div>
+      <button class="navbtn" data-nav="חניית שביל היער הקסום" data-addr="Wanderparkplatz Steinernes Kreuz, Todtmooser Straße, 79872 Bernau im Schwarzwald, Germany">${icNav} נווט אל השביל</button>
+      ${gallery(PHOTOS.zauberwald)}
+      ${video("hgqhRrbgn44","שביל היער הקסום בברנאו")}
+      <div class="links">
+        <a class="lnk" href="https://www.bernau-schwarzwald.de/eip/pages/zauberwald-pfad.php?lang=de" target="_blank" rel="noopener">${icLink} עמוד המסלול הרשמי</a>
+      </div>
+      <div class="tips">
+        <div class="t-label">טיפים ליום הזה</div>
+        <div class="tip"><span class="who">דניאל 👶</span><div>בגדים להחלפה בתיק — גלגל המים בנחל = פעוט רטוב, מובטח.</div></div>
+        <div class="tip"><span class="who">בן 🧒</span><div>לתת לו "משימה": לספור את התחנות עד בקתת המכשפה. עובד קסם על המוטיבציה.</div></div>
+        <div class="tip general"><span class="who">כולם</span><div>שביל חצץ/יער — עגלת שטח בסדר, עגלת עיר פחות. מגבת קטנה לא תזיק.</div></div>
+        <div class="tip general"><span class="who">הורים</span><div>החניה בתשלום — להצטייד במטבעות או אפליקציית חניה.</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="slot hotel">אחה״צ · במלון</span>
+      <p>חזרה בצהריים לארוחה, מנוחה ובילוי במתקני המלון.</p>
+    </div>`;}
+ },
+ {
+  id:"day-4", tab:"יום 4", scene:"lake",
+  render(){ return `
+    ${scene("lake")}
+    <div class="day-head"><div class="eyebrow">יום רביעי · אגם וגלידה</div><h2>אגם טיטיזי</h2></div>
+    <div class="card">
+      <span class="slot">בוקר · בחוץ</span>
+      <h3>Titisee · הטיילת והשיט</h3>
+      <div class="where">Seestraße, Titisee-Neustadt · שיט חינם עם הכרטיס 🎫</div>
+      <p>טיול רגוע לאורך הטיילת היפה, שיט קצר בסירה חשמלית או סירת פדלים (שיט המעגל חינם עם הכרטיס), ועצירה לגלידה או קפה מול המים.</p>
+      <div class="stats">
+        <div class="stat"><b>~15</b><span>דק׳ נסיעה</span></div>
+        <div class="stat"><b>1.5–2</b><span>שעות באגם</span></div>
+      </div>
+      <button class="navbtn" data-nav="חניון אגם טיטיזי" data-addr="Großparkplatz Titisee, Neustädter Straße, 79822 Titisee-Neustadt, Germany">${icNav} נווט אל האגם</button>
+      ${gallery(PHOTOS.titisee)}
+      ${video("tbC4CvlQJpI","אגם טיטיזי והטיילת")}
+      <div class="links">
+        <a class="lnk" href="https://www.hochschwarzwald.de/en/attractions/promenade-seestrasse-at-lake-titisee-54ccf30e86" target="_blank" rel="noopener">${icLink} על הטיילת</a>
+      </div>
+      <div class="tips">
+        <div class="t-label">טיפים ליום הזה</div>
+        <div class="tip general"><span class="who">כולם</span><div>הטיילת חשופה לשמש — כובעים וקרם הגנה חובה. להגיע מוקדם, החניון מתמלא.</div></div>
+        <div class="tip"><span class="who">דניאל 👶</span><div>בשיט להחזיק אותו צמוד — ולתזמן את הסירה לפני שהוא נהיה עייף.</div></div>
+        <div class="tip"><span class="who">בן 🧒</span><div>לתת לו "להגה" בסירת הפדלים רגע — שיא היום מבחינתו.</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="slot">המשך בוקר · הליכה</span>
+      <h3>גן שעשועים "Uff de Arche"</h3>
+      <div class="where">Alte Poststraße, מאחורי כנסיית Christkönig · 5 דק׳ הליכה מהטיילת</div>
+      <p>גן שעשועים מוצל וחינמי: ספינת פיראטים ומתקן טיפוס לבן (5), ארגז חול, נדנדת קן ציפור, מנהרת זחילה וחיות קפיץ לדניאל. העצים נותנים המון צל.</p>
+      <div class="stats">
+        <div class="stat"><b>0</b><span>דק׳ נסיעה — הולכים</span></div>
+        <div class="stat"><b>~1</b><span>שעה</span></div>
+      </div>
+      <div class="links">
+        <a class="lnk" href="https://www.hochschwarzwald.de/attraktionen/spielplatz-titisee-uff-de-arche-38c3dfac32" target="_blank" rel="noopener">${icLink} עמוד הגן (עם תמונות)</a>
+      </div>
+      <div class="tips">
+        <div class="t-label">טיפ</div>
+        <div class="tip general"><span class="who">הורים</span><div>לקנות גלידה בטיילת <b>לפני</b> ההליכה לגן — ואז ההורים יושבים בצל בזמן שהילדים משתוללים.</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="slot hotel">אחה״צ · במלון</span>
+      <p>חזרה בצהריים לארוחה, שנת צהריים ובילוי חופשי בבריכה.</p>
+    </div>`;}
+ },
+ {
+  id:"day-5", tab:"יום 5", scene:"summit",
+  render(){ return `
+    ${scene("summit")}
+    <div class="day-head"><div class="eyebrow">יום חמישי · יום הפסגה</div><h2>רכבל פלדברג + הינטרצרטן</h2></div>
+    <div class="card">
+      <span class="slot">בוקר · בחוץ</span>
+      <h3>Feldbergbahn · רכבל פלדברג</h3>
+      <div class="where">התחנה התחתונה, 5 דק׳ מהמלון · חינם עם הכרטיס 🎫</div>
+      <p>עלייה בגונדולה סגורה ובטוחה לראש ההר, תצפית מרהיבה מהמגדל (כלול בכרטיס) וסיבוב קצר באוויר הפסגה.</p>
+      <div class="stats">
+        <div class="stat"><b>~5</b><span>דק׳ נסיעה</span></div>
+        <div class="stat"><b>1–1.5</b><span>שעות שהייה</span></div>
+      </div>
+      <button class="navbtn" data-nav="רכבל פלדברג (תחנה תחתונה)" data-addr="Feldbergbahn, Dr.-Pilet-Spur 17, 79868 Feldberg, Germany">${icNav} נווט אל הרכבל</button>
+      ${gallery(PHOTOS.feldberg)}
+      ${video("gcqqVolHBrc","עלייה ברכבל פלדברג")}
+      <div class="links">
+        <a class="lnk" href="https://www.feldberg-erlebnis.de/" target="_blank" rel="noopener">${icLink} אתר הרכבל</a>
+      </div>
+      <div class="tips">
+        <div class="t-label">טיפים ליום הזה</div>
+        <div class="tip general"><span class="who">כולם</span><div>גם באוגוסט קריר ורוחי בפסגה (1,493 מ׳) — שכבה חמה לכל אחד.</div></div>
+        <div class="tip"><span class="who">דניאל 👶</span><div>עגלה נכנסת לגונדולה בלי בעיה; למעלה עדיף מנשא לשביל התצפית.</div></div>
+        <div class="tip general"><span class="who">הורים</span><div>זה יום האריזה — להחליט בבוקר לפי מצב האנרגיה אם ממשיכים גם להינטרצרטן.</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="slot">צהריים מוקדמים · אופציונלי</span>
+      <h3>הינטרצרטן (Hinterzarten)</h3>
+      <div class="where">10–15 דק׳ נסיעה · חניית הקורהאוס</div>
+      <p>עיירת נופש שקטה וציורית: טיול קצר בפארק סביב אגם Adlerweiher, גינת שעשועים מעולה מעץ, וקפה ומאפה במדרחוב.</p>
+      <div class="stats">
+        <div class="stat"><b>10–15</b><span>דק׳ נסיעה</span></div>
+        <div class="stat"><b>~1.5</b><span>שעות</span></div>
+      </div>
+      <button class="navbtn" data-nav="הינטרצרטן — חניית הקורהאוס" data-addr="Kurhaus Hinterzarten, Freiburger Straße 1, 79856 Hinterzarten, Germany">${icNav} נווט אל הינטרצרטן</button>
+      ${gallery(PHOTOS.hinterzarten)}
+      ${video("tUrC7w9jcQM","טעימה מהינטרצרטן")}
+      <div class="links">
+        <a class="lnk" href="https://www.hochschwarzwald.de/en/attractions/playground-in-the-spa-gardens-a3682d9d93" target="_blank" rel="noopener">${icLink} גינת השעשועים בקורפארק</a>
+      </div>
+    </div>
+    <div class="card">
+      <span class="slot hotel">אחה״צ · במלון</span>
+      <p>חזרה למלון לאריזה, סיכום כיפי במתקנים וארוחת ערב סיומת. נסיעה טובה הביתה! ✈️</p>
+    </div>`;}
+ },
+ {
+  id:"rain", tab:"☔ גשם", scene:"rain",
+  render(){ return `
+    ${scene("rain")}
+    <div class="day-head"><div class="eyebrow">תוכנית גיבוי · לכל יום גשום</div><h2>Badeparadies Schwarzwald</h2></div>
+    <div class="card">
+      <span class="slot">פארק מים מקורה</span>
+      <h3>Badeparadies · טיטיזי</h3>
+      <div class="where">Titisee-Neustadt · 30% הנחה עם הכרטיס 🎫</div>
+      <p>פארק מים טרופי מקורה. אזור <b>Palmenoase</b> (נווה הדקלים) רגוע, חמים ומתאים בול לפעוטות — בריכות רדודות ומרגיעות בין דקלים אמיתיים.</p>
+      <div class="stats">
+        <div class="stat"><b>~20</b><span>דק׳ נסיעה</span></div>
+        <div class="stat"><b>חצי יום</b><span>ומעלה</span></div>
+      </div>
+      <button class="navbtn" data-nav="Badeparadies Schwarzwald" data-addr="Am Badeparadies 1, 79822 Titisee-Neustadt, Germany">${icNav} נווט אל פארק המים</button>
+      ${gallery(PHOTOS.badeparadies)}
+      ${video("U7GD22q2-CU","בתוך פארק המים Badeparadies")}
+      <div class="links">
+        <a class="lnk" href="https://www.badeparadies-schwarzwald.de/" target="_blank" rel="noopener">${icLink} אתר הפארק</a>
+      </div>
+      <div class="tips">
+        <div class="t-label">טיפים</div>
+        <div class="tip"><span class="who">דניאל 👶</span><div>חיתול־בגד (Schwimmwindel) חובה — אפשר לקנות שם אם שכחתם, אבל יקר יותר.</div></div>
+        <div class="tip"><span class="who">בן 🧒</span><div>מצופים/מצוף שרוולים לבריכות העמוקות יותר ב־Palmenoase.</div></div>
+        <div class="tip general"><span class="who">הורים</span><div>להזמין כרטיסים אונליין מראש ולהציג את ה־Hochschwarzwald Card להנחה של 30%.</div></div>
+      </div>
+    </div>`;}
+ }
+];
+
+/* ---------- render tabs + pages ---------- */
+const tabbar = document.getElementById("tabbar");
+const pagesEl = document.getElementById("pages");
+
+DAYS.forEach(d=>{
+  const b = document.createElement("button");
+  b.className = "tab"; b.textContent = d.tab; b.dataset.goto = d.id;
+  b.setAttribute("role","tab"); b.setAttribute("aria-selected","false");
+  b.id = "tab-" + d.id;
+  tabbar.appendChild(b);
+
+  const p = document.createElement("section");
+  p.className = "page"; p.id = "page-" + d.id;
+  p.setAttribute("role","tabpanel"); p.setAttribute("aria-labelledby","tab-"+d.id);
+  p.innerHTML = d.render();
+  pagesEl.appendChild(p);
+});
+
+function show(id, push){
+  if(!DAYS.some(d=>d.id===id)) id = "home";
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active", p.id==="page-"+id));
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected", String(t.dataset.goto===id)));
+  const tab = document.getElementById("tab-"+id);
+  if(tab) tab.scrollIntoView({block:"nearest", inline:"center", behavior:"smooth"});
+  if(push !== false){ history.replaceState(null,"","#"+id); }
+  window.scrollTo({top:0});
+}
+
+document.addEventListener("click", e=>{
+  const go = e.target.closest("[data-goto]");
+  if(go){ show(go.dataset.goto); return; }
+  const nav = e.target.closest("[data-nav]");
+  if(nav){ openSheet(nav.dataset.nav, nav.dataset.addr); return; }
+  const v = e.target.closest(".video");
+  if(v){
+    if(v.tagName === "A") return; /* noembed fallback is a real link — let it navigate */
+    const id = v.dataset.video;
+    const f = document.createElement("iframe");
+    f.className = "video-frame";
+    f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&playsinline=1&rel=0";
+    f.title = v.dataset.label || "וידאו";
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    v.replaceWith(f);
+  }
+});
+
+/* embeds blocked (e.g. inside the Claude artifact): degrade gracefully */
+document.addEventListener("error", e=>{
+  const img = e.target;
+  if(!(img instanceof HTMLImageElement)) return;
+  const ph = img.closest(".ph");
+  if(ph){
+    const strip = ph.parentElement;
+    ph.remove();
+    if(strip && !strip.children.length){ const m = strip.closest(".media"); if(m) m.remove(); }
+    return;
+  }
+  const vid = img.closest(".video");
+  if(vid && vid.tagName !== "A"){
+    /* embed blocked here — swap the button for a real YouTube link */
+    const a = document.createElement("a");
+    a.className = "video noembed";
+    a.href = "https://www.youtube.com/watch?v=" + vid.dataset.video;
+    a.target = "_blank"; a.rel = "noopener";
+    a.innerHTML = `<span class="playbtn"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg></span>
+      <span class="vlabel">${vid.dataset.label || "סרטון"} · צפייה ב-YouTube</span>`;
+    vid.replaceWith(a);
+  }
+}, true);
+
+window.addEventListener("hashchange", ()=>show(location.hash.slice(1), false));
+
+/* ---------- navigation sheet ---------- */
+const scrim = document.getElementById("scrim");
+const sheet = document.getElementById("sheet");
+let lastFocus = null;
+
+function openSheet(name, addr){
+  lastFocus = document.activeElement;
+  document.getElementById("sheet-title").textContent = name;
+  document.getElementById("sheet-addr").textContent = addr;
+  const q = encodeURIComponent(addr);
+  document.getElementById("go-waze").href = "https://waze.com/ul?q=" + q + "&navigate=yes";
+  document.getElementById("go-gmaps").href = "https://www.google.com/maps/dir/?api=1&destination=" + q;
+  scrim.classList.add("open"); sheet.classList.add("open");
+  document.getElementById("go-waze").focus();
+}
+function closeSheet(){
+  scrim.classList.remove("open"); sheet.classList.remove("open");
+  if(lastFocus) lastFocus.focus();
+}
+scrim.addEventListener("click", closeSheet);
+document.getElementById("sheet-cancel").addEventListener("click", closeSheet);
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeSheet(); });
+
+show(location.hash.slice(1) || "home", false);
+})();
+</script>
+
+</body>
+</html>
